@@ -1,4 +1,4 @@
-from simulator import confidence_interval, theory_wait, generate_jobs, simulate_fifo, compute_metrics, run_once
+from simulator import compare_once, confidence_interval, theory_wait, generate_jobs, simulate_fifo, compute_metrics, run_once
 
 
 mean_duration = 4
@@ -18,7 +18,7 @@ p_lst = [0.3, 0.5, 0.8, 0.9]
         print(f"{p} | {theory_wt:.2f} | {simulation_wt} | {error:.2f} | {util}")
 """        
 
-count = 0
+"""count = 0
 for n in range(100):
     avg_wait_lst = []
     for i in range(25):
@@ -28,7 +28,28 @@ for n in range(100):
         count += 1
     print([round(low, 2), round(high, 2)])
 
-    
 print(count)
-    
+"""
 
+n = 2000
+# Output columns: p | avg_fifo_avg | avg_spt_avg | confidence_interval(diff_lst) | avg_fifo_max | avg_spt_max
+print("p | avg_fifo_avg | avg_spt_avg | confidence_interval(diff_lst) | avg_fifo_max | avg_spt_max")
+for p in p_lst:
+    diff_lst = []
+    sum_fifo_avg = 0
+    sum_fifo_max = 0
+    sum_spt_avg = 0
+    sum_spt_max = 0
+    for seed in range(25):
+        compare = compare_once(p, n, seed = seed)
+        diff_lst.append(compare["fifo"][0] - compare["spt"][0])
+        sum_fifo_avg += compare["fifo"][0]
+        sum_fifo_max += compare["fifo"][1]
+        sum_spt_avg += compare["spt"][0]
+        sum_spt_max += compare["spt"][1]
+    avg_fifo_avg = sum_fifo_avg / n
+    avg_fifo_max = sum_fifo_max / n
+    avg_spt_avg = sum_spt_avg / n
+    avg_spt_max = sum_spt_max / n
+    compare = confidence_interval(diff_lst)
+    print(f"{p} | {avg_fifo_avg} | {avg_spt_avg} | {compare} | {avg_fifo_max} | {avg_spt_max}")

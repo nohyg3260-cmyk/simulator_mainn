@@ -1,5 +1,5 @@
 from models import Job, Machine
-from simulator import confidence_interval, run_once, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
+from simulator import compare_once, confidence_interval, run_once, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
 from collections import defaultdict, Counter
 
 
@@ -143,6 +143,11 @@ def test_confidence_interval():
     low, high = confidence_interval([1, 2, 3])
     assert abs((low + high) / 2 - 2) < 0.001
     assert abs(low - 0.845) < 0.001
+
+
+def test_compare_once():
+    compare_a = compare_once(0.2, 1, 42, 4)
+    assert compare_a["fifo"][0] == compare_a["spt"][0]
 
 if __name__ == "__main__":
     test_load_jobs()
