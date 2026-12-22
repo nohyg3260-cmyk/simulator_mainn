@@ -121,7 +121,6 @@ def confidence_interval(values):
 
 
 def compare_once(rho, n, seed, mean_duration = 4):
-    dt = {}
     arrival_rate = rho / mean_duration
     jobs_fifo = generate_jobs(n, arrival_rate, mean_duration, seed)
     simul_fifo = simulate_fifo(jobs_fifo, 1)
@@ -129,6 +128,4 @@ def compare_once(rho, n, seed, mean_duration = 4):
     simul_spt = simulate_spt(jobs_spt, 1)
     metrics_fifo = compute_metrics(simul_fifo, 1)
     metrics_spt = compute_metrics(simul_spt, 1)
-    dt["fifo"] = [metrics_fifo["avg_wait"], metrics_fifo["max_wait"]]
-    dt["spt"] = [metrics_spt["avg_wait"], metrics_spt["max_wait"]]
-    return dt
+    return {"fifo": metrics_fifo, "spt": metrics_spt}
