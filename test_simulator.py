@@ -1,5 +1,5 @@
 from models import Job, Machine
-from simulator import compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs
+from simulator import compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
 from collections import defaultdict, Counter
 
 
@@ -113,11 +113,29 @@ def test_generate_jobs():
     jobs_other = generate_jobs(10000, 0.2, 4, seed=7)
     assert [j.duration for j in jobs] != [j.duration for j in jobs_other]
     assert [j.arrival for j in jobs] != [j.arrival for j in jobs_other]
-    section = defaultdict(list)
-    cnt = Counter([int(j.arrival // 60) for j in jobs])
-    cnt_other = Counter([j for j in cnt.values()])
-    print(cnt_other)
+    #section = defaultdict(list)
+    #cnt = Counter([int(j.arrival // 60) for j in jobs])
+    #cnt_other = Counter([j for j in cnt.values()])
+    #print(cnt_other)
 
+def test_thoery_wait():
+    assert abs(theory_wait(0.2, 4) - 16) <0.1
+    try:
+        theory_wait(0.25, 4)
+        assert False, "에러가 나야 하는데 안 났음"
+    except ValueError:
+        pass
+
+
+def test_theory_wait_matches_simulation():
+    mean_duration = 4
+    utilization = 0.5
+    arrival_rate = utilization / mean_duration
+    jobs = generate_jobs(200000, arrival_rate, mean_duration, seed=42)
+    simulated_jobs = simulate_fifo(jobs, n_machines=1)
+    simulation_wt = compute_metrics(simulated_jobs, n_machines=1)["avg_wait"]
+    theory_wt = theory_wait(arrival_rate, mean_duration)
+    assert abs(theory_wt - simulation_wt) < 0.2
 
 if __name__ == "__main__":
     test_load_jobs()
@@ -126,4 +144,6 @@ if __name__ == "__main__":
     test_metrics()
     test_save_report()
     test_generate_jobs()
+    test_thoery_wait()
+    test_theory_wait_matches_simulation()
     print("All tests passed.")

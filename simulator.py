@@ -100,3 +100,8 @@ def generate_jobs(n, arrival_rate, mean_duration, seed):
     return lst
 
 
+def theory_wait(arrival_rate, mean_duration):
+    p = arrival_rate * mean_duration
+    if p >= 1:
+        raise ValueError("정확하지 않은 이용률입니다")
+    return mean_duration*p/(1-p)
