@@ -32,6 +32,7 @@ print(count)
 """
 
 n = 2000
+n_reps = 25
 # Output columns: p | avg_fifo_avg | avg_spt_avg | confidence_interval(diff_lst) | avg_fifo_max | avg_spt_max
 print("p | avg_fifo_avg | avg_spt_avg | confidence_interval(diff_lst) | avg_fifo_max | avg_spt_max")
 for p in p_lst:
@@ -47,9 +48,9 @@ for p in p_lst:
         sum_fifo_max += compare["fifo"][1]
         sum_spt_avg += compare["spt"][0]
         sum_spt_max += compare["spt"][1]
-    avg_fifo_avg = sum_fifo_avg / n
-    avg_fifo_max = sum_fifo_max / n
-    avg_spt_avg = sum_spt_avg / n
-    avg_spt_max = sum_spt_max / n
+    avg_fifo_avg = sum_fifo_avg / n_reps
+    avg_fifo_max = sum_fifo_max / n_reps
+    avg_spt_avg = sum_spt_avg / n_reps
+    avg_spt_max = sum_spt_max / n_reps
     compare = confidence_interval(diff_lst)
     print(f"{p} | {avg_fifo_avg} | {avg_spt_avg} | {compare} | {avg_fifo_max} | {avg_spt_max}")
