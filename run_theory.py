@@ -43,14 +43,14 @@ for p in p_lst:
     sum_spt_max = 0
     for seed in range(25):
         compare = compare_once(p, n, seed = seed)
-        diff_lst.append(compare["fifo"][0] - compare["spt"][0])
-        sum_fifo_avg += compare["fifo"][0]
-        sum_fifo_max += compare["fifo"][1]
-        sum_spt_avg += compare["spt"][0]
-        sum_spt_max += compare["spt"][1]
+        diff_lst.append(compare["fifo"]["avg_wait"] - compare["spt"]["avg_wait"])
+        sum_fifo_avg += compare["fifo"]["avg_wait"]
+        sum_fifo_max += compare["fifo"]["max_wait"]
+        sum_spt_avg += compare["spt"]["avg_wait"]
+        sum_spt_max += compare["spt"]["max_wait"]
     avg_fifo_avg = sum_fifo_avg / n_reps
     avg_fifo_max = sum_fifo_max / n_reps
     avg_spt_avg = sum_spt_avg / n_reps
     avg_spt_max = sum_spt_max / n_reps
-    compare = confidence_interval(diff_lst)
-    print(f"{p} | {avg_fifo_avg} | {avg_spt_avg} | {compare} | {avg_fifo_max} | {avg_spt_max}")
+    low, high = confidence_interval(diff_lst)
+    print(f"{p} | {avg_fifo_avg:.2f} | {avg_spt_avg:.2f} | [{low:.2f}, {high:.2f}] | {avg_fifo_max:.2f} | {avg_spt_max:.2f}")
