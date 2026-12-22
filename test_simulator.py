@@ -1,5 +1,5 @@
 from models import Job, Machine
-from simulator import compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
+from simulator import confidence_interval, run_once, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
 from collections import defaultdict, Counter
 
 
@@ -137,6 +137,13 @@ def test_theory_wait_matches_simulation():
     theory_wt = theory_wait(arrival_rate, mean_duration)
     assert abs(theory_wt - simulation_wt) < 0.2
 
+
+def test_confidence_interval():
+    assert confidence_interval([5,5,5]) == [5,5]
+    low, high = confidence_interval([1, 2, 3])
+    assert abs((low + high) / 2 - 2) < 0.001
+    assert abs(low - 0.845) < 0.001
+
 if __name__ == "__main__":
     test_load_jobs()
     test_fifo()
@@ -146,4 +153,5 @@ if __name__ == "__main__":
     test_generate_jobs()
     test_thoery_wait()
     test_theory_wait_matches_simulation()
+    test_confidence_interval()
     print("All tests passed.")

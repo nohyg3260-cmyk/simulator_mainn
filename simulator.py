@@ -1,6 +1,6 @@
 from collections import deque
 from models import Job, Machine
-import random
+import random, statistics
 
 def load_jobs(path):
     jobs = []
@@ -105,3 +105,16 @@ def theory_wait(arrival_rate, mean_duration):
     if p >= 1:
         raise ValueError("정확하지 않은 이용률입니다")
     return mean_duration*p/(1-p)
+
+
+def run_once(seed, rho = 0.8, n = 2000, mean_duration = 4):
+    jobs = generate_jobs(n, rho / mean_duration, mean_duration, seed)
+    simul_fifo = simulate_fifo(jobs, 1)
+    metrics = compute_metrics(simul_fifo, 1)
+    return metrics["avg_wait"]
+
+
+def confidence_interval(values):
+    mean = statistics.mean(values)
+    stdev = statistics.stdev(values)
+    return [mean - 2 * stdev / (len(values) ** 0.5), mean + 2 * stdev / (len(values) ** 0.5)]
