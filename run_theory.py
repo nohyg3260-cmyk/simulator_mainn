@@ -1,6 +1,6 @@
 from simulator import simulate_aging, compare_once, confidence_interval, theory_wait, generate_jobs, simulate_spt, simulate_fifo, compute_metrics, run_once
 import random
-
+import pandas as pd
 mean_duration = 4
 p_lst = [0.3, 0.5, 0.8, 0.9]
 
@@ -17,7 +17,6 @@ for i in [10000]:
         util = metrics["utilization"]
         error = 100*(simulation_wt - theory_wt)/theory_wt
         print(f"{p} | {theory_wt:.2f} | {simulation_wt} | {error:.2f} | {util}")
-
 
 
 for limit in [1, 10, 100]:
@@ -85,3 +84,4 @@ for lim in limit:
     avg_aging_avg = sum_aging_avg / n_reps
     avg_aging_max = sum_aging_max / n_reps
     print(f"{lim} | {avg_aging_avg:.2f} | {avg_aging_max:.2f}")
+           
