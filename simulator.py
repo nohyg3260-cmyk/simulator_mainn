@@ -129,3 +129,35 @@ def compare_once(rho, n, seed, mean_duration = 4):
     metrics_fifo = compute_metrics(simul_fifo, 1)
     metrics_spt = compute_metrics(simul_spt, 1)
     return {"fifo": metrics_fifo, "spt": metrics_spt}
+
+
+def simulate_aging(jobs, limit, n_machines = 1):
+    machines = [Machine("M"+str(i+1)) for i in range(n_machines)]
+    if not machines:
+        return jobs  # Return the original jobs if there are no machines
+    lst = []
+    wait_lst = []
+    jobs_que = deque(sorted(jobs, key=lambda job: (job.arrival, job.duration)))
+    while wait_lst or jobs_que:
+        t = min([machine.free_at for machine in machines])
+        while jobs_que and jobs_que[0].arrival <= t:
+            wait_lst.append(jobs_que.popleft())
+        if not wait_lst:
+            t = jobs_que[0].arrival
+            while jobs_que and jobs_que[0].arrival <= t:
+                wait_lst.append(jobs_que.popleft()) 
+        limit_wait_lst = [j for j in wait_lst if t - j.arrival >= limit]
+        available = [machine for machine in machines if machine.free_at <= t]
+        machine = available[0]
+        if limit_wait_lst:
+            job = min(wait_lst, key=lambda job: (job.arrival, job.duration))     
+        else:
+            job = min(wait_lst, key=lambda job: (job.duration, job.arrival))
+        wait_lst.remove(job)
+        job.start = t
+        job.end = job.start + job.duration
+        job.wait = job.start - job.arrival
+        job.machine = machine.machine_id
+        machine.free_at = job.end
+        lst.append(job)
+    return lst

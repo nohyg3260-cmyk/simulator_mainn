@@ -1,5 +1,5 @@
 from models import Job, Machine
-from simulator import compare_once, confidence_interval, run_once, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
+from simulator import simulate_aging, compare_once, confidence_interval, run_once, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, generate_jobs, theory_wait
 from collections import defaultdict, Counter
 
 
@@ -147,7 +147,21 @@ def test_confidence_interval():
 
 def test_compare_once():
     compare_a = compare_once(0.2, 1, 42, 4)
-    assert compare_a["fifo"][0] == compare_a["spt"][0]
+    assert compare_a["fifo"]["avg_wait"] == compare_a["spt"]["avg_wait"]
+
+
+def schedule(jobs):
+    return [(j.job_id, j.machine, j.start) for j in jobs]
+
+def test_simulate_aging():
+    job = generate_jobs(500, 0.2, 4, 40)
+    simul_fifo = simulate_fifo(job, 1)
+    simul_spt = simulate_spt(job, 1)
+    simulate_aging_zero = simulate_aging(job, 0, 1)
+    simulate_aging_inf = simulate_aging(job, float("inf"), 1)
+    assert simul_fifo == simulate_aging_zero
+    assert simul_spt == simulate_aging_inf
+    assert len([j.job_id for j in simulate_aging_inf]) == 500
 
 if __name__ == "__main__":
     test_load_jobs()
@@ -159,4 +173,6 @@ if __name__ == "__main__":
     test_thoery_wait()
     test_theory_wait_matches_simulation()
     test_confidence_interval()
+    test_compare_once()
+    test_simulate_aging()
     print("All tests passed.")

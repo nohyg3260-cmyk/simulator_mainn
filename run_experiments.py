@@ -1,5 +1,7 @@
 from models import Job, Machine
-from simulator import compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, save_detail
+from simulator import simulate_aging, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, save_detail
+import random
+
 
 lst = []
 for rule_name, simulate in [("FIFO", simulate_fifo), ("SPT", simulate_spt)]:
@@ -13,4 +15,5 @@ for rule_name, simulate in [("FIFO", simulate_fifo), ("SPT", simulate_spt)]:
         #save_detail(result, "detail.csv")
 
 save_report(lst, "result.csv")
+
 
