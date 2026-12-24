@@ -18,7 +18,7 @@ for i in [10000, 200000]:
         error = 100*(simulation_wt - theory_wt)/theory_wt
         print(f"{p} | {theory_wt:.2f} | {simulation_wt} | {error:.2f} | {util}")
 
-"""
+
 for limit in [1, 10, 100]:
     for p in p_lst:
         arrival_rate = p / mean_duration
@@ -68,7 +68,7 @@ for p in p_lst:
     avg_spt_max = sum_spt_max / n_reps
     low, high = confidence_interval(diff_lst)
     print(f"{p} | {avg_fifo_avg:.2f} | {avg_spt_avg:.2f} | [{low:.2f}, {high:.2f}] | {avg_fifo_max:.2f} | {avg_spt_max:.2f}")
-"""
+
 
 p, mean_duration, n, n_reps = 0.9, 4, 2000, 25
 limit = [0, 60, 100, 200, 400, float("inf")]
