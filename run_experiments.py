@@ -1,6 +1,5 @@
 from models import Job, Machine
 from simulator import simulate_aging, compute_metrics, load_jobs, save_report, simulate_fifo, simulate_spt, save_detail
-import random
 
 
 lst = []
