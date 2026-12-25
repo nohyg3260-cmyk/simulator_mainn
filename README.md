@@ -26,6 +26,7 @@ SPT: 처리시간이 짧은 작업부터 먼저 처리하는 방식
 pip install pandas matplotlib
 python run_experiments.py   # 1.0 실험
 python run_theory.py        # 2.0 이론값 검증
+python run_compare.py       # 2.0 FIFO와 SPT 비교
 python run_aging.py         # 2.0 에이징 실험과 그래프
 python test_simulator.py    # 테스트
 ```
